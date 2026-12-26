@@ -144,7 +144,7 @@ range("Learning rate", 0.01, 0.8, 0.16, 0.01, (v) => {
   train(3000);
 });
 notes(
-  "<p>Both agents train on the same 7 × 5 task with matched random seeds. Actions go up-right or down-right and can flip. At the right edge both actions fall one cell. A collision ends the episode at −5, a goal earns +5 and other steps cost 1.</p><p>SARSA updates from the next action actually selected. Q-learning takes the highest next value. Both use γ = 0.95. Success uses the latest 200 training episodes, including exploration. Changing parameters retrains both from scratch for 3,000 episodes.</p>",
+  "<p><b>Temporal-difference control.</b> In the 7 × 5 Markov decision process, actions advance diagonally with a configurable probability of reversal. The right edge forces a downward transition. Rewards are −1 per move, −5 on collision and +5 at the goal.</p><p>Both agents update Q(s,a) ← Q(s,a) + α[target − Q(s,a)]. SARSA uses r + γQ(s′,a′), with a′ sampled from the ε-greedy behaviour policy. Q-learning uses r + γ maxₐ Q(s′,a). For terminal transitions the target is r. The difference matters near obstacles because SARSA accounts for subsequent exploratory actions.</p><p>γ = 0.95. Success rates use up to 200 recent simulated episodes per agent.</p>",
 );
 reset();
 train(3000);

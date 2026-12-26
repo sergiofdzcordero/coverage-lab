@@ -171,7 +171,7 @@ btn("Next alert", () => {
   draw();
 });
 notes(
-  "<p>The project combines a historical S3 Bronze → Silver → Gold pipeline with a Kafka stream processed in AWS Glue. Here a seeded series replaces exchange and AWS connections. Adjust the rolling volume-weighted close, or introduce a 25-minute shock starting at minute 340.</p><p>The alert logic uses Wilder RSI 14 outside 30–70 and EMA 50 crossing SMA 200. This is a local engineering demonstration using simulated data.</p>",
+  "<p><b>Batch and streaming.</b> Historical quotes pass through S3 Bronze, Silver and Gold layers. The streaming pipeline ingests ADA/USDT records via Kafka. AWS Glue runs Spark transformations, publishes volume-weighted prices and feeds time-series records to Timestream. The rolling VWAP is Σ(price × volume) / Σ volume.</p><p><b>Signal detection.</b> Wilder RSI uses recursively smoothed gains and losses over 14 periods. A change in sign of EMA₅₀ − SMA₂₀₀ identifies a crossover, whereas RSI outside 30–70 measures a persistent condition. An alert service queries Timestream and routes notifications through Amazon SNS.</p><p>Prices, volumes and notifications are simulated.</p>",
 );
 build();
 setInterval(() => {

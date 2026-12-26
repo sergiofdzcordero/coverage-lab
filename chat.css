@@ -1,0 +1,227 @@
+#app {
+  background: #12121f;
+  border: 1px solid #323249;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #e2e2f0;
+  --a: #3fcdf7;
+  font: 16px/1.5 system-ui;
+}
+#app [hidden] {
+  display: none !important;
+}
+#workspace {
+  display: grid;
+  grid-template-columns: 256px 1fr;
+  height: 630px;
+}
+#app nav {
+  background: #19192d;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#app button {
+  margin: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 9px 11px;
+}
+#app button:hover,
+.thread.selected {
+  background: #292947;
+}
+#app button:disabled {
+  opacity: 0.55;
+}
+#app .cyan,
+#send {
+  background: #3fcdf7;
+  color: #091221;
+  text-align: center;
+}
+#app .cyan:hover {
+  background: #94eaff;
+}
+#brand {
+  font-size: 28px;
+  letter-spacing: -1.5px;
+  font-weight: 800;
+  margin: 0 10px 24px;
+  color: var(--a);
+}
+#history {
+  overflow: auto;
+  flex: 1;
+}
+.thread {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 9px;
+  margin: 6px 0;
+}
+.thread button:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.thread button:last-child {
+  color: #8989ab !important;
+}
+#app .listhead {
+  margin: 20px 0 6px;
+  padding-left: 9px;
+  color: #acaacc;
+  font-size: 14px;
+}
+#room {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+#room .row {
+  padding: 18px 24px;
+  background: #161628;
+  overflow-wrap: anywhere;
+}
+#api {
+  font-size: 12px;
+  color: #3fcdf7;
+}
+#messages {
+  overflow: auto;
+  padding: 16px 27px;
+  scrollbar-color: #404060 transparent;
+}
+.bubble {
+  padding: 11px 17px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  max-width: 83%;
+  width: fit-content;
+  background: #1a1a2e;
+  overflow-wrap: anywhere;
+}
+.bubble b {
+  display: block;
+  color: #65dafe;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.mine {
+  margin-left: auto;
+  background: #272746;
+}
+.mine b {
+  color: #c6bbff;
+}
+#prompts {
+  padding: 6px 20px;
+}
+#app #prompts button {
+  color: #b4b4d6;
+  font-size: 12px;
+  padding: 5px 10px;
+  border: 1px solid #343451;
+  margin: 3px;
+}
+#composer {
+  display: flex;
+  margin: 8px 22px 22px;
+  border: 1px solid #454568;
+  border-radius: 14px;
+  padding: 6px;
+  background: #19192d;
+}
+#app input {
+  min-width: 0;
+  background: transparent;
+  border: none;
+  margin: 0;
+}
+#app #send {
+  font-size: 22px;
+  padding: 2px 16px;
+}
+#profileView,
+#entry {
+  padding: 45px;
+}
+#profileView input {
+  border: 1px solid #454568;
+  margin: 18px 0;
+}
+#profileView p,
+#entry p {
+  margin: 16px 0;
+}
+#user {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #workspace {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+  }
+  #app nav {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+  }
+  #brand {
+    font-size: 21px;
+    margin: 0;
+  }
+  #app nav button {
+    padding: 7px;
+  }
+  #app nav .listhead {
+    grid-row: 2;
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  #history {
+    grid-column: 1/-1;
+    display: flex;
+  }
+  #history .thread {
+    max-width: 185px;
+    flex-shrink: 0;
+  }
+  #app nav #exit {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  #user {
+    display: none;
+  }
+  #room {
+    height: 530px;
+  }
+  #messages {
+    padding: 12px;
+  }
+  #room .row {
+    padding: 11px;
+    gap: 3px;
+  }
+  #composer {
+    margin: 5px 9px 10px;
+  }
+  #prompts {
+    padding: 3px 6px;
+  }
+  .bubble {
+    max-width: 94%;
+    font-size: 14px;
+  }
+  #profileView {
+    padding: 22px;
+  }
+}

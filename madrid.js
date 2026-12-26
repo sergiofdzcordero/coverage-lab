@@ -149,7 +149,7 @@ async function start() {
     solve();
   };
   notes(
-    "<p>Each click snaps to a nearby intersection. Dijkstra settles the cheapest remaining node, then relaxes outgoing edges until the destination is settled. Cyan dots mark the search. The orange line connects the intersections of the final route. The viewport shows central Madrid. Searches can continue beyond its edges.</p><p>The original Python project also studied Prim and Kruskal. This browser implementation uses directed streets, recorded lengths and estimated speeds, without traffic or turn penalties. For illustration only.</p>" +
+    "<p><b>Directed shortest paths.</b> An intersection is a vertex and each permitted direction of travel defines an edge. With non-negative costs, the unsettled vertex of smallest tentative distance can be finalised. Each outgoing edge updates d(v) to min(d(v), d(u) + w(u,v)). A predecessor chain recovers the optimal route.</p><p><b>Cost model.</b> The distance objective sums road lengths. For travel time, each edge contributes 3.6 × length in metres / speed in km/h. The time optimum may take a longer route. Speed estimates exclude live traffic, junction delays and turn penalties.</p>" +
       credit,
   );
   preset(0);

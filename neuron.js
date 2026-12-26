@@ -170,6 +170,6 @@ sliders = ["Weight w₁", "Weight w₂", "Bias b"].map((s, i) =>
   }),
 );
 notes(
-  "<p>Each output is 1 when w₁x₁ + w₂x₂ + b ≥ τ. On a mistake the weights move by η(target − prediction)x. The bias uses the same update with x = 1. One epoch visits the four training points once. Training stops after convergence or 60 additional passes.</p><p>Try XOR. The two positive corners lie diagonally opposite one another, so a single threshold cannot isolate them.</p>",
+  "<p><b>Linear threshold unit.</b> The classifier predicts 1 when wᵀx + b ≥ τ. The separating hyperplane has normal vector w and signed offset (b − τ) / ‖w‖ for nonzero w. Each online update adds η(y − ŷ)x to w and η(y − ŷ) to b.</p><p><b>Separability.</b> The perceptron convergence theorem guarantees a finite number of mistakes for a strictly separable finite dataset with a positive learning rate. AND and OR satisfy the condition. For XOR the convex hulls of the two classes intersect, so a single threshold cannot separate them.</p>",
 );
 reset();

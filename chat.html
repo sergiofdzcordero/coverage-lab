@@ -5,6 +5,7 @@
     content="width=device-width,initial-scale=1"
   /><title>DassIt · Sergio Fernández Cordero</title
   ><link rel="stylesheet" href="studio.css" />
+  <link rel="stylesheet" href="chat.css" />
   <body style="--a: #beabff">
     <main>
       <header>
@@ -15,30 +16,87 @@
         <small>08 / FULL-STACK DEVELOPMENT</small>
         <h1>DassIt</h1>
         <p>
-          Send a message and trace its path through a local simulation of the
-          Next.js, Django and Ollama stack.
+          Explore the DassIt chat interface with conversation history, a guest
+          profile and sample replies.
         </p>
       </section>
-      <div class="layout">
-        <article>
-          <canvas
-            id="cv"
-            width="1440"
-            height="900"
-            aria-label="DassIt interactive visualisation"
-          ></canvas>
-          <div id="legend"></div>
-        </article>
-        <aside>
-          <div id="metrics" aria-live="polite"></div>
-          <div id="controls"></div>
-        </aside>
+      <div id="app">
+        <div id="workspace">
+          <nav>
+            <div id="brand">DassIt!</div>
+            <button id="showChat">Chat</button
+            ><button id="showProfile">Profile</button>
+            <div class="row listhead">
+              History
+              <button id="new" class="cyan" aria-label="New chat">＋</button>
+            </div>
+            <div id="history"></div>
+            <small id="user"></small><button id="exit">Log Out</button>
+          </nav>
+          <div id="room">
+            <div class="row">
+              <strong id="topic"></strong><span id="api"></span>
+            </div>
+            <div id="messages" role="log"></div>
+            <div id="prompts"></div>
+            <form id="composer">
+              <input
+                id="question"
+                type="text"
+                maxlength="400"
+                placeholder="Type a message..."
+                aria-label="Message"
+                autocomplete="off"
+              /><button id="send" class="cyan" aria-label="Send">➜</button>
+            </form>
+          </div>
+          <div hidden id="profileView">
+            <small>LOCAL SESSION</small>
+            <h2>Profile</h2>
+            <p id="count"></p>
+            <form id="saveName">
+              <label
+                >Display name<input
+                  id="displayName"
+                  type="text"
+                  required
+                  maxlength="24" /></label
+              ><button class="cyan">Save and return</button>
+            </form>
+            <p>
+              This guest session stays in memory. Refresh to restore the sample
+              conversations.
+            </p>
+          </div>
+        </div>
+        <div id="entry" hidden>
+          <h2>DassIt!</h2>
+          <p>Your demo session is paused. No account required.</p>
+          <button class="cyan" id="guest">Continue as guest</button>
+        </div>
       </div>
       <details open>
         <summary>Inside the model</summary>
-        <div id="notes"></div>
+        <div id="notes">
+          <p>
+            <b>Client and API.</b> Next.js resolves each conversation through a
+            dynamic chat route. The client requests the history from Django
+            REST, appends the outgoing message optimistically and disables
+            duplicate submissions while awaiting a response.
+          </p>
+          <p>
+            <b>Inference and state.</b> POST /api/chat/{id}/send/ accepts a JSON
+            content field. The Django layer connects to Ollama running Llama 3.2
+            and returns the reply to the client. The application separates
+            conversation CRUD, account management and usage statistics. Docker
+            Compose orchestrates the three services.
+          </p>
+          <p>
+            Sample conversations and local, rule-based replies replace the
+            private backend and model. No messages leave this page.
+          </p>
+        </div>
       </details>
-      <script src="common.js"></script>
       <script src="chat.js"></script>
       <footer>
         <a href="https://github.com/sergiofdzcordero">GITHUB ↗</a

@@ -210,7 +210,7 @@ function step() {
 }
 function draw() {
   bg();
-  stamp("TURTLEBOT3  /  LAB 04", status.toUpperCase());
+  stamp("TERMINATOR  /  TURTLEBOT3", status.toUpperCase());
   if (show) {
     for (let e of edges) line(e.map(P), "#2b4662", 1);
     nodes.forEach((p) => dot(...P(p), 2, blue));
@@ -295,7 +295,7 @@ cv.onclick = (e) => {
   } else legend("Choose an open point farther from the walls and start.");
 };
 notes(
-  '<p>The <a href="https://github.com/Elcazar/RMA-Terminator">first ROS 2 labs</a> used laser scans and wall following. The <a href="https://github.com/Elcazar/Terminator">navigation project</a> added localisation, probabilistic roadmaps and Pure Pursuit. This 2.4 m map follows the geometry of the P4 planning map.</p><p>The browser samples valid positions, connects visible neighbours, then takes a shortest path. A simplified Pure Pursuit controller steers towards visible waypoints. The particle filter estimates position from noisy motion and eight simulated range measurements with known heading. Pose error compares its mean against simulation truth. This is a standalone simulation without a ROS runtime.</p>',
+  '<p><b>ROS 2 architecture.</b> Sensor nodes publish LaserScan and Odometry on /scan and /odometry. The localisation node estimates /pose, the planner publishes /path, and the Pure Pursuit controller converts pose and path into linear and angular velocities on /cmd_vel. Separate nodes allow the same control loop to work with simulation and TurtleBot3 sensor interfaces.</p><p><b>Localisation and SLAM.</b> A particle filter propagates candidate poses through a motion model, weights them against predicted laser ranges and resamples. SLAM jointly estimates the map and trajectory. This project’s navigation stage uses a known metric map, so the filter estimates pose against fixed geometry.</p><p><b>Planning and tracking.</b> A probabilistic roadmap (PRM) joins collision-free samples with valid segments. A shortest-path search selects the route. Pure Pursuit uses curvature κ = 2 sin(α) / L, where α is the bearing error to a lookahead target at distance L. The angular command is ω = vκ.</p><p>Simulated sensor readings and motion. <a href="https://github.com/Elcazar/RMA-Terminator">ROS 2 control</a> · <a href="https://github.com/Elcazar/Terminator">Navigation</a></p>',
 );
 plan();
 setInterval(() => {
