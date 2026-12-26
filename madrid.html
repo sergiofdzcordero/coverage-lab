@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Madrid by Dijkstra · Sergio Fernández Cordero</title
+  ><link rel="stylesheet" href="studio.css" />
+  <body style="--a: #ffbe6e">
+    <main>
+      <header>
+        <a href="gallery.html"><b>SF /</b> Sergio Fernández Cordero</a
+        ><a href="gallery.html">All projects ↗</a>
+      </header>
+      <section>
+        <small>02 / GRAPH THEORY</small>
+        <h1>Madrid by Dijkstra</h1>
+        <p>
+          Pick two intersections. Watch the search spread across Madrid and
+          compare the shortest route with the fastest.
+        </p>
+      </section>
+      <div class="layout">
+        <article>
+          <canvas
+            id="cv"
+            width="1440"
+            height="900"
+            aria-label="Madrid by Dijkstra interactive visualisation"
+          ></canvas>
+          <div id="legend"></div>
+        </article>
+        <aside>
+          <div id="metrics" aria-live="polite"></div>
+          <div id="controls"></div>
+        </aside>
+      </div>
+      <details open>
+        <summary>Inside the model</summary>
+        <div id="notes"></div>
+      </details>
+      <script src="common.js"></script>
+      <script src="madrid.js"></script>
+      <footer>
+        <a href="https://github.com/sergiofdzcordero">GITHUB ↗</a
+        ><a href="https://www.linkedin.com/in/sergiofdzzcordero/">LINKEDIN ↗</a
+        ><span>MADRID · ES</span>
+      </footer>
+    </main>
+  </body>
+</html>

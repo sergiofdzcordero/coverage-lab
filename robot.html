@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Terminator · Sergio Fernández Cordero</title
+  ><link rel="stylesheet" href="studio.css" />
+  <body style="--a: #8dcaff">
+    <main>
+      <header>
+        <a href="gallery.html"><b>SF /</b> Sergio Fernández Cordero</a
+        ><a href="gallery.html">All projects ↗</a>
+      </header>
+      <section>
+        <small>03 / ROS 2 · ROBOTICS</small>
+        <h1>Terminator</h1>
+        <p>
+          Plan a collision-free path for a TurtleBot3, then follow its steering,
+          laser scans and pose estimate.
+        </p>
+      </section>
+      <div class="layout">
+        <article>
+          <canvas
+            id="cv"
+            width="1440"
+            height="900"
+            aria-label="Terminator interactive visualisation"
+          ></canvas>
+          <div id="legend"></div>
+        </article>
+        <aside>
+          <div id="metrics" aria-live="polite"></div>
+          <div id="controls"></div>
+        </aside>
+      </div>
+      <details open>
+        <summary>Inside the model</summary>
+        <div id="notes"></div>
+      </details>
+      <script src="common.js"></script>
+      <script src="robot.js"></script>
+      <footer>
+        <a href="https://github.com/sergiofdzcordero">GITHUB ↗</a
+        ><a href="https://www.linkedin.com/in/sergiofdzzcordero/">LINKEDIN ↗</a
+        ><span>MADRID · ES</span>
+      </footer>
+    </main>
+  </body>
+</html>

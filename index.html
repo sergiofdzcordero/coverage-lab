@@ -1,42 +1,51 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coverage Lab · Sergio Fernández Cordero</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#153a38;font:16px/1.5 system-ui}main{max-width:1060px;margin:auto;padding:4vw}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer{font-size:13px;border-bottom:1px solid #bacac5;padding:16px 0}a{color:inherit}h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.055em;line-height:1.04;margin:36px 0 12px}p{max-width:68ch}section{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin:32px 0}article,aside{border-radius:18px;padding:24px;background:white}article{background:#103937;color:#ecfff8}small,footer{font-size:13px}canvas{width:100%;display:block;margin:18px 0}strong{font-size:46px;letter-spacing:-.05em}input{width:100%;accent-color:#057765;margin:12px 0 24px}button{font:inherit;border:0;background:#e7eeea;color:inherit;padding:9px 14px;cursor:pointer;border-radius:9px}button[aria-pressed=true]{background:#ffbc77;color:#153a38}#sites{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 20px}#solve{background:#136757;color:white;width:100%}summary{cursor:pointer;font-weight:600}output{font-weight:bold} @media(max-width:740px){section{grid-template-columns:1fr}article,aside{padding:16px}}
-</style>
-<main><header><b>SERGIO FERNÁNDEZ CORDERO</b><a href="https://github.com/sergiofdzcordero">GitHub ↗</a></header>
-<h1>Where would you place<br>the next defibrillator?</h1>
-<p>Choose sites for new devices, then see if you can match the best possible coverage. Each dot represents one fictional incident. The existing device stays in place.</p>
-<section><article><div class="row"><b>Coverage Lab</b><small>01 / Synthetic district</small></div>
-<canvas id="map" width="1000" height="700" aria-label="Synthetic district with candidate sites A to H and fixed site X"></canvas>
-<div class="row"><small style="color:#72f1cf">● Covered</small><small>○ Outside radius</small><small style="color:#ffbc77">● Selected</small><small>X Existing</small></div></article>
-<aside><div class="row"><b>Your coverage</b><small id="score"></small></div><strong id="pct" aria-live="polite"></strong>
-<p id="gap"></p>
-<label class="row" for="budget">New devices <output id="count"></output></label><input id="budget" type="range" min="1" max="4" value="2">
-<label class="row" for="radius">Radius <output id="distance"></output></label><input id="radius" type="range" min="70" max="210" step="10" value="140">
-<div class="row">Select sites<button id="clear">Reset sites</button></div><div id="sites"></div><button id="solve">Show optimal sites →</button></aside></section>
-<details><summary>How is the optimum calculated?</summary><p>For every subset of the eight sites within budget, the model counts incidents within the chosen straight-line radius of at least one device. An incident covered twice counts once. With eight candidates there are only 256 subsets to check before filtering by budget.</p><p>This independent illustration draws on a team project about AED placement in Madrid. All locations and incidents are synthetic. Streets, travel times and clinical outcomes are outside this model. For education only.</p></details>
-<footer>Mathematical optimisation · Maximum coverage <span>Synthetic data only</span></footer></main>
-<script>
-const el=id=>document.getElementById(id),ctx=el('map').getContext('2d'),places=[[132,140],[402,152],[641,98],[866,246],[169,425],[388,560],[675,420],[844,584],[472,327]];
-let seed=18,rand=()=> (seed=seed*16807%2147483647)/2147483647;
-const dots=Array.from({length:160},(_,i)=>{let [x,y]=places[i%9];return i%3?[Math.max(16,Math.min(984,x+280*(rand()-.5))),Math.max(16,Math.min(684,y+280*(rand()-.5)))]:[20+960*rand(),20+660*rand()]});
-let chosen=[0,3],limit=2,r=140,best=[];
-const covered=([x,y],s)=>[8,...s].some(i=>Math.hypot(x-places[i][0],y-places[i][1])<=r),score=s=>dots.filter(p=>covered(p,s)).length;
-function update(){
-limit=+el('budget').value;r=+el('radius').value;chosen=chosen.slice(0,limit);best=[];let max=-1;
-for(let mask=0;mask<256;mask++){let s=Array.from({length:8},(_,i)=>i).filter(i=>mask>>i&1);if(s.length>limit)continue;let n=score(s);if(n>max){best=s;max=n}}
-draw()}
-function circle(x,y,size,color,stroke){ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
-function draw(){
-let n=score(chosen),gap=score(best)-n;
-el('count').value=limit;el('distance').value=r+' m';el('score').textContent=n+' / 160';el('pct').textContent=(n/1.6).toFixed(1)+'%';el('gap').textContent=gap?gap+' more incidents could be covered.':'You matched the optimum!';
-ctx.clearRect(0,0,1000,700);ctx.fillStyle='#214947';for(let i=0;i<1000;i+=50){ctx.fillRect(i,0,2,700);ctx.fillRect(0,i,1000,2)}
-for(let i of [8,...chosen])circle(...places[i],r,'#52d7af22','#52d7af88');
-for(let p of dots)circle(...p,6,covered(p,chosen)?'#72f1cf':'#103937',covered(p,chosen)?'#72f1cf':'#cededb');
-places.forEach(([x,y],i)=>{let on=chosen.includes(i);circle(x,y,25,i===8?'white':on?'#ffbc77':'#103937','#fff');ctx.font='bold 27px system-ui';ctx.textAlign='center';ctx.fillStyle=on||i===8?'#103937':'white';ctx.fillText('ABCDEFGHX'[i],x,y+9);if(i<8)el('sites').children[i].setAttribute('aria-pressed',on)})}
-function toggle(i){if(chosen.includes(i))chosen=chosen.filter(j=>j!==i);else{if(chosen.length>=limit)chosen.shift();chosen.push(i)}draw()}
-for(let i=0;i<8;i++){let b=document.createElement('button');b.textContent='ABCDEFGH'[i];b.onclick=()=>toggle(i);el('sites').append(b)}
-el('map').onclick=e=>{let i=places.findIndex(([x,y])=>Math.hypot(x-e.offsetX*1000/e.target.clientWidth,y-e.offsetY*700/e.target.clientHeight)<38);if(i>=0&&i<8)toggle(i)};
-el('solve').onclick=()=>{chosen=[...best];draw()};el('clear').onclick=()=>{chosen=[];draw()};el('budget').oninput=el('radius').oninput=update;update()
-</script></html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>AED placement · Sergio Fernández Cordero</title
+  ><link rel="stylesheet" href="studio.css" />
+  <body style="--a: #76f3cb">
+    <main>
+      <header>
+        <a href="gallery.html"><b>SF /</b> Sergio Fernández Cordero</a
+        ><a href="gallery.html">All projects ↗</a>
+      </header>
+      <section>
+        <small>01 / OPERATIONS RESEARCH</small>
+        <h1>AED placement</h1>
+        <p>
+          How many defibrillators does a district need? Compare three objectives
+          across real census samples in Madrid.
+        </p>
+      </section>
+      <div class="layout">
+        <article>
+          <canvas
+            id="cv"
+            width="1440"
+            height="900"
+            aria-label="AED placement interactive visualisation"
+          ></canvas>
+          <div id="legend"></div>
+        </article>
+        <aside>
+          <div id="metrics" aria-live="polite"></div>
+          <div id="controls"></div>
+        </aside>
+      </div>
+      <details open>
+        <summary>Inside the model</summary>
+        <div id="notes"></div>
+      </details>
+      <script src="common.js"></script>
+      <script src="sections.js"></script>
+      <script src="index.js"></script>
+      <footer>
+        <a href="https://github.com/sergiofdzcordero">GITHUB ↗</a
+        ><a href="https://www.linkedin.com/in/sergiofdzzcordero/">LINKEDIN ↗</a
+        ><span>MADRID · ES</span>
+      </footer>
+    </main>
+  </body>
+</html>

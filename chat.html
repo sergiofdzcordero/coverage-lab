@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>DassIt · Sergio Fernández Cordero</title
+  ><link rel="stylesheet" href="studio.css" />
+  <body style="--a: #beabff">
+    <main>
+      <header>
+        <a href="gallery.html"><b>SF /</b> Sergio Fernández Cordero</a
+        ><a href="gallery.html">All projects ↗</a>
+      </header>
+      <section>
+        <small>08 / FULL-STACK DEVELOPMENT</small>
+        <h1>DassIt</h1>
+        <p>
+          Send a message and trace its path through a local simulation of the
+          Next.js, Django and Ollama stack.
+        </p>
+      </section>
+      <div class="layout">
+        <article>
+          <canvas
+            id="cv"
+            width="1440"
+            height="900"
+            aria-label="DassIt interactive visualisation"
+          ></canvas>
+          <div id="legend"></div>
+        </article>
+        <aside>
+          <div id="metrics" aria-live="polite"></div>
+          <div id="controls"></div>
+        </aside>
+      </div>
+      <details open>
+        <summary>Inside the model</summary>
+        <div id="notes"></div>
+      </details>
+      <script src="common.js"></script>
+      <script src="chat.js"></script>
+      <footer>
+        <a href="https://github.com/sergiofdzcordero">GITHUB ↗</a
+        ><a href="https://www.linkedin.com/in/sergiofdzzcordero/">LINKEDIN ↗</a
+        ><span>MADRID · ES</span>
+      </footer>
+    </main>
+  </body>
+</html>
