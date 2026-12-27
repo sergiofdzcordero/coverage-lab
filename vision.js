@@ -117,7 +117,7 @@ function draw() {
     b.style.color = i < phase && phase < 4 ? accent : white;
     b.setAttribute("aria-pressed", String(i < phase && phase < 4));
   });
-  spin.textContent = auto ? "Pause rotation" : "Auto rotate";
+  spin.textContent = auto ? "Pause rotation" : "Auto rotate horizontally";
   spin.disabled = phase !== 4;
   lock.textContent = phase === 4 ? "Lock" : "Show hologram";
 }
@@ -156,7 +156,7 @@ const Y = range("Marker direction · 0–360°", 0, 360, yaw, 1, (v) => {
     draw();
   });
 const spin = btn(
-  "Auto rotate",
+  "Auto rotate horizontally",
   () => {
     auto = !auto;
     draw();
@@ -202,7 +202,7 @@ notes(
 draw();
 setInterval(() => {
   if (auto) {
-    pitch = (pitch + 2) % 360;
+    yaw = (yaw + 2) % 360;
     sync();
   }
 }, 36);

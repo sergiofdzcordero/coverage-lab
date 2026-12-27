@@ -2,7 +2,7 @@
 
 [Open the gallery](https://sergiofdzcordero.github.io/coverage-lab/gallery.html) · [Explore AED placement](https://sergiofdzcordero.github.io/coverage-lab/)
 
-Eight interactive projects and a game cover.
+Eight interactive projects and a playable Unity game.
 
 | Demo | Try it |
 | --- | --- |
@@ -14,6 +14,7 @@ Eight interactive projects and a game cover.
 | [Hologram](https://sergiofdzcordero.github.io/coverage-lab/vision.html) | Unlock a projection and test PCA under noise. |
 | [One perceptron](https://sergiofdzcordero.github.io/coverage-lab/neuron.html) | Train a linear classifier on logic gates. |
 | [DassIt](https://sergiofdzcordero.github.io/coverage-lab/chat.html) | Explore guest chats, history and profile management. |
+| [La abadía del eclipse](https://sergiofdzcordero.github.io/coverage-lab/abbey.html) | Survive five waves in a first-person Unity WebGL game. |
 
 ## Run locally
 

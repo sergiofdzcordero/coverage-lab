@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>La abadía del eclipse · Sergio Fernández Cordero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 15%,#2c1929,transparent 58%),#0e0c13;color:#fff4db;font:16px/1.55 system-ui}main{width:min(1200px,93%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav,footer{padding:22px 0}nav,small,footer{font:600 12px monospace;letter-spacing:.13em;color:#e5ba7b}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+section{position:relative;aspect-ratio:16/9;background:#08070b;box-shadow:0 24px 80px #0007;border:1px solid #e6bc7e40;isolation:isolate}canvas,#cover{position:absolute;inset:0;width:100%;height:100%;outline:none}#cover{background:linear-gradient(90deg,#0d0911 5%,#110913ed 36%,transparent 80%),url(abbey.png) right 3% / 194% auto no-repeat;display:flex;align-items:center;padding:6%}#cover[hidden]{display:none}
+h1{font:normal clamp(38px,6.6vw,92px)/.97 Georgia;margin:.28em 0;letter-spacing:-.045em}em{color:#efc181;font-weight:400}button{border:1px solid #ceac78;background:#211923;color:#ffebc4;font:600 14px system-ui;padding:11px 20px;cursor:pointer}#play{background:#e5b572;color:#241522;min-width:190px;margin:12px 0}button:hover{filter:brightness(1.2)}button:disabled{cursor:progress}p{color:#d5c9ca;margin:8px 0}.row{padding:20px 0}aside{display:flex;gap:15px 26px;flex-wrap:wrap;border-block:1px solid #ffffff25;padding:22px 0;color:#d5c9ca;font-size:14px}kbd{color:#f2cc91;border:1px solid #e3c18e50;padding:4px 8px;border-radius:4px;margin-right:6px}dialog{background:#201725;color:inherit;border:1px solid #ddb379;width:min(460px,90%)}dialog::backdrop{background:#050409cb}section:fullscreen{border:0;display:grid;place-items:center}section:fullscreen canvas{position:relative;width:min(100vw,177.778vh);height:min(100vh,56.25vw)}@media(max-width:680px){section{aspect-ratio:4/3}section.live{aspect-ratio:16/9}#cover p{display:none}small{font-size:10px}nav{font-size:10px}}
+</style>
+<main><nav><a href="gallery.html">← PORTFOLIO</a><span>SERGIO FERNÁNDEZ CORDERO</span></nav>
+<section id="stage"><canvas id="screenGame" width="1280" height="720" tabindex="0" aria-label="Juego en primera persona"></canvas>
+<div id="cover"><div><small>CRÓNICAS DEL UMBRAL　 /　 I</small><h1>La abadía<br><em>del eclipse</em></h1>
+<p>Cinco oleadas. Un soberano.</p><button id="play">▶　Jugar demo</button><div id="statusLine" role="status">Ordenador · Teclado y ratón</div></div></div></section>
+<div class="row"><p>Al entrar en la arena, haz clic para capturar el ratón. Pulsa P para pausar.</p><button id="full" hidden>Pantalla completa ↗</button></div>
+<aside id="keys"></aside>
+<p>Elige una carta tras cada oleada y derrota al soberano en la quinta. Busca el haz turquesa y mantén la posición durante dos segundos para recuperar vida y ganar monedas.</p>
+<footer><span>UNITY　 /　 WEBGL</span><a href="gallery.html">MÁS PROYECTOS ↗</a></footer>
+<dialog id="guide"><h2>Controles</h2><div id="instructions"></div><p>Pulsa P para pausar antes de salir de pantalla completa.</p><button id="closeGuide">Volver</button></dialog></main>
+<script>
+const el=id=>document.getElementById(id),canvas=el('screenGame'),play=el('play'),info=el('statusLine'),stage=el('stage'),guide=el('guide');
+for(const [key,label] of Object.entries({'WASD':'Moverse','Ratón':'Apuntar','Clic izquierdo':'Disparar','R':'Recargar','Mayús':'Correr','E':'Portal','P':'Pausa'})){
+ const item=document.createElement('span');item.innerHTML='<kbd>'+key+'</kbd>'+label;el('keys').append(item);const line=document.createElement('p');line.append(item.cloneNode(true));el('instructions').append(line)
+}
+window.abbeyControls=()=>guide.showModal();
+el('closeGuide').onclick=()=>guide.close();guide.onclose=()=>canvas.focus();
+el('full').onclick=()=>stage.requestFullscreen().then(()=>canvas.focus());
+function failed(err){console.error(err);info.textContent='No se pudo iniciar. Comprueba WebGL 2 y tu conexión.';play.disabled=false;play.textContent='Reintentar';play.onclick=()=>location.reload()}
+play.onclick=()=>{
+ play.disabled=true;play.textContent='Preparando…';info.textContent='Cargando el juego';
+ const url='player/AbbeyPlayer.',script=document.createElement('script');
+ script.src=url+'loader.js';script.onerror=failed;
+ script.onload=async()=>{try{
+ const game=await createUnityInstance(canvas,{dataUrl:url+'data.unityweb',frameworkUrl:url+'framework.js.unityweb',codeUrl:url+'wasm.unityweb',productName:'La abadía del eclipse',companyName:'Sergio Fernández Cordero',productVersion:'1.0',devicePixelRatio:1},p=>play.textContent='Cargando　'+Math.round(p*100)+' %');
+ el('cover').hidden=true;stage.classList.add('live');el('full').hidden=!document.fullscreenEnabled;canvas.focus();stage.scrollIntoView({block:'center'})
+ }catch(e){failed(e)}};
+ document.body.append(script)
+}
+</script></html>
